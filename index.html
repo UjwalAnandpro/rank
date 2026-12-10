@@ -1,0 +1,139 @@
+<!-- Live Trends — GitHub Pages build -->
+<style>
+  body{max-width:720px;margin:0 auto;padding:20px 16px;font-family:system-ui,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;text-align:left}
+  a{color:#1a0dab;text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:14px}
+  header h1{font-size:22px;margin:0}
+  header p{margin:4px 0 0;font-size:13px;color:#555}
+  #search{width:100%;padding:10px;font-size:15px;margin:10px 0;border:1px solid #ccc;border-radius:4px}
+  ul#list{list-style:none;margin:0;padding:0}
+  ul#list li{padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+  #more{width:100%;padding:10px;margin:12px 0}
+  #post h1{font-size:26px;line-height:1.3}
+  .meta{font-size:12px;color:#666}
+  .rel{font-size:14px}
+</style>
+
+<header><h1>Live Trends</h1><p>Trending searches — fast update. Neeche keyword chuno.<br><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking Google Trends RSS…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></p></header>
+
+<div id="home">
+  <input id="search" placeholder="Search trending keyword…" oninput="render()" />
+  <ul id="list"></ul>
+  <button id="more" onclick="showMore()">Aur dikhao</button>
+</div>
+
+<div id="post" style="display:none">
+  <a href="#" onclick="goHome();return false">← Sab trends</a>
+  <h1 id="ph1"></h1>
+  <div class="meta" id="pmeta"></div>
+  <p><strong id="pk1"></strong> trending me hai. Is page par <strong id="pk2"></strong> ka latest update milega.</p>
+  <p>Fresh jankari milte hi yahi page update hota hai. Bookmark kar lo aur thodi der me refresh karo.</p>
+  <h3>FAQs</h3>
+  <p><strong id="fq1"></strong><br><span>Search badhne ki wajah se trend kar raha hai.</span></p>
+  <p><strong>Latest jankari kahan milegi?</strong><br><span>Isi page par.</span></p>
+  <h3>Related</h3>
+  <div class="rel" id="rel"></div>
+</div>
+
+<script>
+let DATA = [];
+let shown = 200;
+let query = "";
+async function init(){
+  try { DATA = await (await fetch("./trends.json")).json(); }
+  catch(e){ DATA = [{k:"mohun bagan vs bengaluru", s:"mohun-bagan-vs-bengaluru"}]; }
+  const sp = new URLSearchParams(location.search);
+  const slug = sp.get("post");
+  if(slug){ openSlug(slug); }
+  document.getElementById("search").addEventListener("input", e=>{ query = e.target.value.toLowerCase(); shown = 200; render(); });
+  render();
+  refreshRSS();
+}
+function slugify(s){
+  return String(s||"").toLowerCase().trim().replace(/\s+/g,"-").replace(/-+/g,"-").slice(0,100).replace(/^-|-$/g,"") || "trend-"+Date.now();
+}
+async function refreshRSS(){
+  const st = document.getElementById("autoStatus");
+  try{
+    let res = null;
+    try { res = await fetch("https://trends.google.com/trending/rss?geo=IN"); if(!res.ok) throw 0; }
+    catch(e){ res = await fetch("https://api.allorigins.win/raw?url=" + encodeURIComponent("https://trends.google.com/trending/rss?geo=IN")); }
+    const xml = await res.text();
+    const doc = new DOMParser().parseFromString(xml, "text/xml");
+    const items = [...doc.querySelectorAll("item")];
+    if(!items.length) throw new Error("empty RSS");
+    let fresh = [];
+    for(const it of items){
+      const t = it.querySelector("title")?.textContent?.trim();
+      if(!t || t.length < 2) continue;
+      const traffic = it.getElementsByTagName("ht:approx_traffic")[0]?.textContent?.trim() || "";
+      fresh.push({k: t, s: slugify(t), traffic});
+    }
+    // merge: fresh on top, purane neeche, duplicate hatao
+    const seen = new Set();
+    const merged = [];
+    for(const o of [...fresh, ...DATA]){
+      if(seen.has(o.s)) continue;
+      seen.add(o.s);
+      merged.push(o);
+    }
+    DATA = merged;
+    shown = Math.max(shown, 200);
+    render();
+    const now = new Date().toLocaleTimeString("hi-IN");
+    st.textContent = "● Auto-update ON: " + fresh.length + " live keywords Google Trends RSS se (" + now + ")";
+    // agar URL me ?post hai aur wo fresh me hai to bhi open rehne do
+  }catch(e){
+    st.textContent = "● Auto-update failed, saved list dikhai ja rahi hai";
+  }
+}
+function filtered(){
+  if(!query) return DATA;
+  return DATA.filter(o=>o.k.toLowerCase().includes(query));
+}
+function render(){
+  const list = filtered().slice(0, shown);
+  document.getElementById("list").innerHTML = list.map(o=>`<li><a href="?post=${encodeURIComponent(o.s)}" data-slug="${o.s}">${o.k}</a></li>`).join("");
+  document.getElementById("more").style.display = filtered().length > shown ? "" : "none";
+  document.querySelectorAll("#list a").forEach(a=>{
+    a.addEventListener("click", e=>{ e.preventDefault(); openSlug(a.dataset.slug); });
+  });
+}
+function showMore(){ shown += 300; render(); }
+function openSlug(slug){
+  let item = DATA.find(o=>o.s===slug);
+  if(!item){ // slug se keyword banao
+    const k = decodeURIComponent(slug).replace(/-/g," ");
+    item = {k, s: slug};
+  }
+  document.getElementById("home").style.display = "none";
+  document.getElementById("post").style.display = "";
+  document.getElementById("ph1").textContent = item.k + " Live Update";
+  document.getElementById("pk1").textContent = item.k;
+  document.getElementById("pk2").textContent = item.k;
+  document.getElementById("fq1").textContent = item.k + " kyun trend kar raha hai?";
+  document.getElementById("pmeta").textContent = "Trending in India · " + new Date().toLocaleDateString("hi-IN");
+  document.title = item.k + " Live Update 2026";
+  try{ history.pushState({slug}, "", "?post="+encodeURIComponent(slug)); }catch(e){}
+  window.scrollTo(0,0);
+  // related: same first word
+  const w = item.k.split(" ")[0].toLowerCase();
+  const rel = DATA.filter(o=>o.s!==item.s && o.k.toLowerCase().startsWith(w)).slice(0,10);
+  document.getElementById("rel").innerHTML = rel.map(o=>`<div><a href="?post=${encodeURIComponent(o.s)}" data-r="${o.s}">${o.k}</a></div>`).join("");
+  document.querySelectorAll("#rel a").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();openSlug(a.dataset.r);}));
+  // json-ld
+  let old = document.getElementById("jld"); if(old) old.remove();
+  const s = document.createElement("script"); s.id="jld"; s.type="application/ld+json";
+  s.textContent = JSON.stringify({"@context":"https://schema.org","@type":"NewsArticle","headline":item.k});
+  document.head.appendChild(s);
+}
+function goHome(){
+  document.getElementById("post").style.display = "none";
+  document.getElementById("home").style.display = "";
+  document.title = "Live Trends — Trending Searches Live Update 2026";
+  try{ history.pushState({}, "", location.pathname); }catch(e){}
+}
+window.showMore = showMore; window.goHome = goHome; window.refreshRSS = refreshRSS;
+init();
+</script>
