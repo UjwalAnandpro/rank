@@ -4,7 +4,7 @@
 window.SITE_CATEGORY = window.SITE_CATEGORY || "all";
 
 let DATA = [];
-let shown = 200;
+let shown = 60;
 let query = "";
 
 function slugify(s) {
@@ -30,9 +30,17 @@ async function init() {
   const slug = sp.get("post");
   if (slug) openSlug(slug);
   const si = document.getElementById("search");
-  if (si) si.addEventListener("input", (e) => { query = e.target.value.toLowerCase(); shown = 200; render(); });
+  if (si) si.addEventListener("input", (e) => { query = e.target.value.toLowerCase(); shown = 60; render(); });
   render();
   refreshRSS();
+}
+
+// Fetch with timeout taaki latke hue proxy page load na rokein
+async function fetchTimeout(url, ms, opts) {
+  const c = new AbortController();
+  const t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, { ...(opts || {}), signal: c.signal }); }
+  finally { clearTimeout(t); }
 }
 
 function catName(c) {
@@ -46,7 +54,7 @@ async function refreshRSS() {
     // 1) Cloudflare Function (server-side, category ke saath) — sabse pehle.
     //    Sirf JSON response maano; 404/HTML (jaise GitHub Pages) par chupchaap aage badho.
     try {
-      const jr = await fetch("./api/trends?geo=IN&cat=all", { headers: { Accept: "application/json" } });
+      const jr = await fetchTimeout("./api/trends?geo=IN&cat=all", 8000, { headers: { Accept: "application/json" } });
       const ct = (jr.headers.get("content-type") || "").toLowerCase();
       if (jr.ok && ct.includes("json")) {
         const jd = await jr.json();
@@ -64,13 +72,13 @@ async function refreshRSS() {
       ];
       let xml = null;
       try {
-        const direct = await fetch("https://trends.google.com/trending/rss?geo=IN");
+        const direct = await fetchTimeout("https://trends.google.com/trending/rss?geo=IN", 6000);
         if (direct.ok) xml = await direct.text();
       } catch (e) {}
       for (const p of proxies) {
         if (xml) break;
         try {
-          const r = await fetch(p + encodeURIComponent("https://trends.google.com/trending/rss?geo=IN"));
+          const r = await fetchTimeout(p + encodeURIComponent("https://trends.google.com/trending/rss?geo=IN"), 6000);
           if (r.ok) { const t = await r.text(); if (t.includes("<item")) xml = t; }
         } catch (e) {}
       }

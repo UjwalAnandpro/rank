@@ -1,33 +1,43 @@
-<!-- Live Trends — Entertainment -->
-<meta name="google-site-verification" content="owJ7aPiqCATlsMy6GA0u1ptY7lnYbjD1r6y4BOWE4Rg" />
+<!doctype html>
+<html lang="hi">
+<head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Entertainment Trends Live — Movies, Songs, OTT Update 2026</title>
 <meta name="description" content="Entertainment ke live trending searches: movies, box office, songs, OTT. Category-wise fast update." />
+<meta name="google-site-verification" content="owJ7aPiqCATlsMy6GA0u1ptY7lnYbjD1r6y4BOWE4Rg" />
 <style>
   body{max-width:720px;margin:0 auto;padding:20px 16px;font-family:system-ui,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;text-align:left}
-  a{color:#1a0dab;text-decoration:none}
-  a:hover{text-decoration:underline}
+  a{color:#1a0dab;text-decoration:underline}
   header{border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:10px}
   header h1{font-size:22px;margin:0}
-  header p{margin:4px 0 0;font-size:13px;color:#555}
+  header p{margin:4px 0 0;font-size:13px;color:#595959}
   nav{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;padding:8px 0;border-bottom:1px solid #ddd;margin-bottom:14px}
   nav a.on{font-weight:700;color:#111}
-  #search{width:100%;padding:10px;font-size:15px;margin:10px 0;border:1px solid #ccc;border-radius:4px}
-  ul#list{list-style:none;margin:0;padding:0}
+  #search{width:100%;padding:10px;font-size:15px;margin:10px 0;border:1px solid #767676;border-radius:4px}
+  ul#list{list-style:none;margin:0;padding:0;min-height:40vh}
   ul#list li{padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+  ul#list small{color:#595959}
   #more{width:100%;padding:10px;margin:12px 0}
   #post h1{font-size:26px;line-height:1.3}
-  .meta{font-size:12px;color:#666}
+  .meta{font-size:12px;color:#595959}
   .rel{font-size:14px}
-  footer{border-top:1px solid #ddd;margin-top:26px;padding-top:10px;font-size:12px;color:#666}
+  h2{font-size:18px;margin:22px 0 6px}
+  footer{border-top:1px solid #ddd;margin-top:26px;padding-top:10px;font-size:12px;color:#595959}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px;border:2px solid #1a0dab;z-index:99}
 </style>
-
+</head>
+<body>
+<a class="skip" href="#list">Seedha list par jao</a>
+<main>
 <header><h1>🎬 Entertainment Trends</h1><p>Movies, box office, songs, OTT — live RSS se.<br><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></p></header>
 
-<nav><a href="./index.html">Home</a><a href="./sports.html">Sports</a><a class="on" href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a href="./faq.html">FAQ</a></nav>
+<nav aria-label="Category"><a href="./index.html">Home</a><a href="./sports.html">Sports</a><a class="on" href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a href="./faq.html">FAQ</a></nav>
 
 <div id="home">
+  <label class="vh" for="search">Entertainment keyword khojo</label>
   <input id="search" placeholder="Search entertainment keyword…" />
   <ul id="list"></ul>
   <button id="more" onclick="showMore()">Aur dikhao</button>
@@ -39,14 +49,17 @@
   <div class="meta" id="pmeta"></div>
   <p><strong id="pk1"></strong> entertainment me trending hai. Is page par <strong id="pk2"></strong> ka latest update milega.</p>
   <p>Nayi jankari milte hi yahi page update hota hai. Bookmark kar lo.</p>
-  <h3>FAQs</h3>
+  <h2>FAQs</h2>
   <p><strong id="fq1"></strong><br><span>Search badhne ki wajah se trend kar raha hai.</span></p>
   <p><strong>Latest update kahan milega?</strong><br><span>Isi page par.</span></p>
-  <h3>Related</h3>
+  <h2>Related</h2>
   <div class="rel" id="rel"></div>
 </div>
 
 <footer>Live Trends · Entertainment · <a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a></footer>
+</main>
 
 <script>window.SITE_CATEGORY = "entertainment";</script>
 <script src="./site.js"></script>
+</body>
+</html>

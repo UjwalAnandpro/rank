@@ -1,25 +1,33 @@
-<!-- Live Trends — FAQ -->
-<meta name="google-site-verification" content="owJ7aPiqCATlsMy6GA0u1ptY7lnYbjD1r6y4BOWE4Rg" />
+<!doctype html>
+<html lang="hi">
+<head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>FAQ — Live Trends</title>
 <meta name="description" content="Live Trends ke baare me sawal-jawab: RSS auto-update, category, ranking, sitemap." />
+<meta name="google-site-verification" content="owJ7aPiqCATlsMy6GA0u1ptY7lnYbjD1r6y4BOWE4Rg" />
 <style>
   body{max-width:720px;margin:0 auto;padding:20px 16px;font-family:system-ui,Arial,sans-serif;line-height:1.7;color:#111;background:#fff;text-align:left}
-  a{color:#1a0dab}
+  a{color:#1a0dab;text-decoration:underline}
   nav{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;padding:8px 0;border-bottom:1px solid #ddd;margin-bottom:14px}
   nav a.on{font-weight:700;color:#111}
   h1{font-size:24px} h2{font-size:17px;margin:20px 0 4px}
   p{font-size:15px}
-  footer{border-top:1px solid #ddd;margin-top:26px;padding-top:10px;font-size:12px;color:#666}
+  footer{border-top:1px solid #ddd;margin-top:26px;padding-top:10px;font-size:12px;color:#595959}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:8px;top:8px;background:#fff;padding:8px;border:2px solid #1a0dab;z-index:99}
 </style>
-
-<nav><a href="./index.html">Home</a><a href="./sports.html">Sports</a><a href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a class="on" href="./faq.html">FAQ</a></nav>
+</head>
+<body>
+<a class="skip" href="#main">Seedha content par jao</a>
+<main id="main">
+<nav aria-label="Category"><a href="./index.html">Home</a><a href="./sports.html">Sports</a><a href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a class="on" href="./faq.html">FAQ</a></nav>
 
 <h1>FAQ — Live Trends</h1>
 
 <h2>Ye site kya hai?</h2>
-<p>Google Trends India ke RSS (<code>trends.google.com/trending/rss?geo=IN</code>) se live trending keywords ki fast, blank list. Har keyword ka apna page banta hai: <code>?post=slug</code>.</p>
+<p>Google Trends India ke RSS (<code>trends.google.com/trending/rss?geo=IN</code>) se live trending keywords ki fast list. Har keyword ka apna page banta hai: <code>?post=slug</code>.</p>
 
 <h2>Category kaise decide hoti hai?</h2>
 <p>Keyword ke shabdon se auto-detect hota hai — Sports (vs, match, score, cricket, football), Entertainment (movie, box office, song, OTT), Tech (launch, price, update), News (result, yojana, weather, market). Jo inme na aaye wo General, sirf Home par.</p>
@@ -37,5 +45,8 @@
 <p>Ye fan-made update pages hain. Live score official broadcaster ya club site se confirm karo.</p>
 
 <footer>Live Trends · <a href="./index.html">← Home</a></footer>
+</main>
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ye site kya hai?","acceptedAnswer":{"@type":"Answer","text":"Google Trends India RSS se live trending keywords ki fast list."}},{"@type":"Question","name":"Category kaise decide hoti hai?","acceptedAnswer":{"@type":"Answer","text":"Keyword ke shabdon se auto-detect: Sports, Entertainment, Tech, News."}},{"@type":"Question","name":"Update kitni der me hota hai?","acceptedAnswer":{"@type":"Answer","text":"Har page load par live RSS check, 10 min cache."}}]}</script>
+</body>
+</html>
