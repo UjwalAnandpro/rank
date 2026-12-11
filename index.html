@@ -19,7 +19,7 @@
   .cats a b{display:block;font-size:15px}
   .cats a span{font-size:12px;color:#595959}
   #search{width:100%;padding:10px;font-size:15px;margin:10px 0;border:1px solid #767676;border-radius:4px}
-  ul#list{list-style:none;margin:0;padding:0;min-height:40vh}
+  ul#list{list-style:none;margin:0;padding:0;min-height:70vh}
   ul#list li{padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
   ul#list small{color:#595959}
   #more{width:100%;padding:10px;margin:12px 0}
@@ -32,12 +32,13 @@
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .skip{position:absolute;left:-999px}
   .skip:focus{left:8px;top:8px;background:#fff;padding:8px;border:2px solid #1a0dab;z-index:99}
+  .statusline{display:block;min-height:2.4em}
 </style>
 </head>
 <body>
 <a class="skip" href="#list">Seedha list par jao</a>
 <main>
-<header><h1>Live Trends</h1><p>India ke live trending searches — category-wise.<br><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking Google Trends RSS…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></p></header>
+<header><h1>Live Trends</h1><p>India ke live trending searches — category-wise.<br><span class="statusline"><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking Google Trends RSS…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></span></p></header>
 
 <nav aria-label="Category"><a class="on" href="./index.html">Home</a><a href="./sports.html">Sports</a><a href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a href="./faq.html">FAQ</a></nav>
 

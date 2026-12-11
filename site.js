@@ -4,7 +4,7 @@
 window.SITE_CATEGORY = window.SITE_CATEGORY || "all";
 
 let DATA = [];
-let shown = 60;
+let shown = 40;
 let query = "";
 
 function slugify(s) {
@@ -30,7 +30,7 @@ async function init() {
   const slug = sp.get("post");
   if (slug) openSlug(slug);
   const si = document.getElementById("search");
-  if (si) si.addEventListener("input", (e) => { query = e.target.value.toLowerCase(); shown = 60; render(); });
+  if (si) si.addEventListener("input", (e) => { query = e.target.value.toLowerCase(); shown = 40; render(); });
   render();
   refreshRSS();
 }
