@@ -1,1 +1,61 @@
+{
+  "name": "Live Trends",
+  "entries": [
+    {
+      "identifier": "urn:air:googlerank-cd5.pages.dev:livetrends:all-trends",
+      "displayName": "All Live Trends (India)",
+      "type": "application/json",
+      "url": "https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=all",
+      "representativeQueries": [
+        "What is trending in India right now?",
+        "आज भारत में क्या ट्रेंड कर रहा है?",
+        "Show latest trending searches in India"
+      ]
+    },
+    {
+      "identifier": "urn:air:googlerank-cd5.pages.dev:livetrends:sports-trends",
+      "displayName": "Sports Trends (India)",
+      "type": "application/json",
+      "url": "https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=sports",
+      "representativeQueries": [
+        "Which sports match is trending in India?",
+        "आज कौन सा मैच ट्रेंड कर रहा है?",
+        "Show live cricket and football trends"
+      ]
+    },
+    {
+      "identifier": "urn:air:googlerank-cd5.pages.dev:livetrends:entertainment-trends",
+      "displayName": "Entertainment Trends (India)",
+      "type": "application/json",
+      "url": "https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=entertainment",
+      "representativeQueries": [
+        "Which movie is trending in India?",
+        "आज कौन सी फिल्म ट्रेंड कर रही है?",
+        "Show trending songs and OTT updates"
+      ]
+    },
+    {
+      "identifier": "urn:air:googlerank-cd5.pages.dev:livetrends:tech-trends",
+      "displayName": "Tech Trends (India)",
+      "type": "application/json",
+      "url": "https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=tech",
+      "representativeQueries": [
+        "Which mobile launch is trending in India?",
+        "आज कौन सा फोन लॉन्च ट्रेंड कर रहा है?",
+        "Show latest tech and price updates"
+      ]
+    },
+    {
+      "identifier": "urn:air:googlerank-cd5.pages.dev:livetrends:news-trends",
+      "displayName": "News Trends (India)",
+      "type": "application/json",
+      "url": "https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=news",
+      "representativeQueries": [
+        "What news is trending in India today?",
+        "आज कौन सी खबर ट्रेंड कर रही है?",
+        "Show latest result and weather updates"
+      ]
+    }
+  ]
+}
 
