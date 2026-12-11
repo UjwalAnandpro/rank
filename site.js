@@ -105,10 +105,10 @@ async function refreshRSS() {
     render();
     if (st) {
       const n = window.SITE_CATEGORY === "all" ? fresh.length : fresh.filter((o) => o.c === window.SITE_CATEGORY).length;
-      st.textContent = "● Auto-update ON: " + n + " live " + catName(window.SITE_CATEGORY) + " keywords RSS se (" + new Date().toLocaleTimeString("hi-IN") + ")";
+      st.textContent = "● Live: " + n + " new (" + new Date().toLocaleTimeString("hi-IN", {hour:"2-digit",minute:"2-digit"}) + ")";
     }
   } catch (e) {
-    if (st) st.textContent = "● Auto-update failed, saved list dikhai ja rahi hai";
+    if (st) st.textContent = "● Showing saved list";
   }
 }
 

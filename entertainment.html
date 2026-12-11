@@ -27,13 +27,13 @@
   .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .skip{position:absolute;left:-999px}
   .skip:focus{left:8px;top:8px;background:#fff;padding:8px;border:2px solid #1a0dab;z-index:99}
-  .statusline{display:block;min-height:2.4em}
+  .statusline{display:block;min-height:3.4em;font-size:12px;color:#15803d;margin:4px 0 0}.statusline .refresh{display:block;margin-top:4px;font-size:12px}
 </style>
 </head>
 <body>
 <a class="skip" href="#list">Seedha list par jao</a>
 <main>
-<header><h1>🎬 Entertainment Trends</h1><p>Movies, box office, songs, OTT — live RSS se.<br><span class="statusline"><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></span></p></header>
+<header><h1>🎬 Entertainment Trends</h1><p>Movies, box office, songs, OTT — live RSS se.</p><p class="statusline"><span id="autoStatus">● Checking live trends…</span><button class="refresh" onclick="refreshRSS()">Refresh now</button></p></header>
 
 <nav aria-label="Category"><a href="./index.html">Home</a><a href="./sports.html">Sports</a><a class="on" href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a href="./faq.html">FAQ</a></nav>
 
