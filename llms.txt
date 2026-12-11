@@ -1,0 +1,29 @@
+# Live Trends
+
+> India ke live trending searches — category-wise fast pages. Source: Google Trends RSS (geo=IN).
+
+## Pages
+- Home: /index.html — sab categories, search, live list
+- Sports: /sports.html — match, score, cricket, football
+- Entertainment: /entertainment.html — movies, songs, OTT
+- Tech: /tech.html — launch, price, update
+- News: /news.html — result, yojana, weather, market
+- FAQ: /faq.html
+- Keyword page: /?post=slug (har page par ?post= se khulta hai)
+
+## Live APIs (Cloudflare Pages Functions)
+- GET /api/trends?geo=IN&cat=all — live trending JSON (cat: all|sports|entertainment|tech|news|general)
+- GET /api/feed — live RSS XML
+- GET /api/sitemap — live XML sitemap
+
+## Static files
+- /trends.json — 2228 saved keywords (offline fallback)
+- /rss.xml — static snapshot feed (live: /api/feed)
+- /sitemap.xml — static sitemap, top keywords (live: /api/sitemap)
+- /robots.txt, /llms.txt
+
+## Update cadence
+Har page load par live RSS check; API responses 10 min cache. Static snapshot tab ka hai jab site deploy hui thi.
+
+## Language
+Hindi + English mix. Keyword pages ka format: H1 + 2-line update + FAQs + related links.
