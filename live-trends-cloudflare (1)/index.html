@@ -1,0 +1,72 @@
+<!-- Live Trends — Home -->
+<meta name="google-site-verification" content="owJ7aPiqCATlsMy6GA0u1ptY7lnYbjD1r6y4BOWE4Rg" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Live Trends — Trending Searches Live Update 2026</title>
+<meta name="description" content="India ke live trending searches: Sports, Entertainment, Tech, News. Har trending keyword ka alag fast page." />
+<style>
+  body{max-width:720px;margin:0 auto;padding:20px 16px;font-family:system-ui,Arial,sans-serif;line-height:1.6;color:#111;background:#fff;text-align:left}
+  a{color:#1a0dab;text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{border-bottom:1px solid #ddd;padding-bottom:10px;margin-bottom:10px}
+  header h1{font-size:22px;margin:0}
+  header p{margin:4px 0 0;font-size:13px;color:#555}
+  nav{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;padding:8px 0;border-bottom:1px solid #ddd;margin-bottom:14px}
+  nav a.on{font-weight:700;color:#111}
+  .cats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+  .cats a{border:1px solid #ccc;border-radius:6px;padding:10px;font-size:14px;color:#111}
+  .cats a b{display:block;font-size:15px}
+  .cats a span{font-size:12px;color:#555}
+  #search{width:100%;padding:10px;font-size:15px;margin:10px 0;border:1px solid #ccc;border-radius:4px}
+  ul#list{list-style:none;margin:0;padding:0}
+  ul#list li{padding:8px 0;border-bottom:1px solid #eee;font-size:15px}
+  #more{width:100%;padding:10px;margin:12px 0}
+  #post h1{font-size:26px;line-height:1.3}
+  .meta{font-size:12px;color:#666}
+  .rel{font-size:14px}
+  h2{font-size:18px;margin:22px 0 6px}
+  .faq{font-size:14px}
+  footer{border-top:1px solid #ddd;margin-top:26px;padding-top:10px;font-size:12px;color:#666}
+</style>
+
+<header><h1>Live Trends</h1><p>India ke live trending searches — category-wise.<br><span id="autoStatus" style="font-size:12px;color:#15803d">● Auto-update: checking Google Trends RSS…</span> <button onclick="refreshRSS()" style="font-size:12px">Refresh now</button></p></header>
+
+<nav><a class="on" href="./index.html">Home</a><a href="./sports.html">Sports</a><a href="./entertainment.html">Entertainment</a><a href="./tech.html">Tech</a><a href="./news.html">News</a><a href="./faq.html">FAQ</a></nav>
+
+<div id="home">
+  <div class="cats">
+    <a href="./sports.html"><b>⚽ Sports</b><span>match, score, cricket, football</span></a>
+    <a href="./entertainment.html"><b>🎬 Entertainment</b><span>movies, songs, OTT</span></a>
+    <a href="./tech.html"><b>📱 Tech</b><span>launch, price, update</span></a>
+    <a href="./news.html"><b>📰 News</b><span>result, yojana, weather, market</span></a>
+  </div>
+  <input id="search" placeholder="Search trending keyword…" />
+  <ul id="list"></ul>
+  <button id="more" onclick="showMore()">Aur dikhao</button>
+
+  <h2>FAQs</h2>
+  <div class="faq">
+    <p><strong>Ye site kya hai?</strong><br>Google Trends India (RSS) se live trending keywords ki fast list. Har keyword ka apna page: <code>?post=slug</code>.</p>
+    <p><strong>Category kaise banti hai?</strong><br>Keyword ke words se auto-detect: Sports, Entertainment, Tech, News. Baaki General Home par.</p>
+    <p><strong>Update kitni der me hota hai?</strong><br>Har page load par live RSS check hota hai, 10 min cache ke saath.</p>
+    <p><a href="./faq.html">Aur FAQs padho →</a></p>
+  </div>
+</div>
+
+<div id="post" style="display:none">
+  <a href="#" onclick="goHome();return false">← Sab trends</a>
+  <h1 id="ph1"></h1>
+  <div class="meta" id="pmeta"></div>
+  <p><strong id="pk1"></strong> trending me hai. Is page par <strong id="pk2"></strong> ka latest update milega.</p>
+  <p>Fresh jankari milte hi yahi page update hota hai. Bookmark kar lo aur thodi der me refresh karo.</p>
+  <h3>FAQs</h3>
+  <p><strong id="fq1"></strong><br><span>Search badhne ki wajah se trend kar raha hai.</span></p>
+  <p><strong>Latest jankari kahan milegi?</strong><br><span>Isi page par.</span></p>
+  <h3>Related</h3>
+  <div class="rel" id="rel"></div>
+</div>
+
+<footer>Live Trends · Auto RSS: Google Trends India · <a href="./rss.xml">RSS</a> · <a href="./sitemap.xml">Sitemap</a> · <a href="./robots.txt">Robots</a> · <a href="./llms.txt">LLMs</a></footer>
+
+<script>window.SITE_CATEGORY = "all";</script>
+<script src="./site.js"></script>
