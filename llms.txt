@@ -1,29 +1,38 @@
 # Live Trends
 
-> India ke live trending searches — category-wise fast pages. Source: Google Trends RSS (geo=IN).
+> India ke live trending searches — category-wise fast pages. Source: Google Trends RSS (geo=IN). Har trending keyword ka apna page: `?post=slug`.
 
 ## Pages
-- Home: /index.html — sab categories, search, live list
-- Sports: /sports.html — match, score, cricket, football
-- Entertainment: /entertainment.html — movies, songs, OTT
-- Tech: /tech.html — launch, price, update
-- News: /news.html — result, yojana, weather, market
-- FAQ: /faq.html
-- Keyword page: /?post=slug (har page par ?post= se khulta hai)
 
-## Live APIs (Cloudflare Pages Functions)
-- GET /api/trends?geo=IN&cat=all — live trending JSON (cat: all|sports|entertainment|tech|news|general)
-- GET /api/feed — live RSS XML
-- GET /api/sitemap — live XML sitemap
+- [Home](https://googlerank-cd5.pages.dev/index.html) — sab categories, search, live list, FAQ
+- [Sports](https://googlerank-cd5.pages.dev/sports.html) — match, score, cricket, football trends
+- [Entertainment](https://googlerank-cd5.pages.dev/entertainment.html) — movies, box office, songs, OTT trends
+- [Tech](https://googlerank-cd5.pages.dev/tech.html) — mobile launch, price in India, update, AI trends
+- [News](https://googlerank-cd5.pages.dev/news.html) — result, admit card, yojana, weather, market trends
+- [FAQ](https://googlerank-cd5.pages.dev/faq.html) — sawal-jawab (FAQ schema included)
+
+## Live data (JSON / XML)
+
+- [Live trends JSON, all categories](https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=all)
+- [Live trends JSON, sports](https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=sports)
+- [Live trends JSON, entertainment](https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=entertainment)
+- [Live trends JSON, tech](https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=tech)
+- [Live trends JSON, news](https://googlerank-cd5.pages.dev/api/trends?geo=IN&cat=news)
+- [Live RSS feed](https://googlerank-cd5.pages.dev/api/feed)
+- [Live sitemap](https://googlerank-cd5.pages.dev/api/sitemap)
+- [Agent manifest (ARD)](https://googlerank-cd5.pages.dev/.well-known/ard.json)
 
 ## Static files
-- /trends.json — 2228 saved keywords (offline fallback)
-- /rss.xml — static snapshot feed (live: /api/feed)
-- /sitemap.xml — static sitemap, top keywords (live: /api/sitemap)
-- /robots.txt, /llms.txt
+
+- [Saved keywords JSON (offline fallback)](https://googlerank-cd5.pages.dev/trends.json)
+- [Static sitemap snapshot](https://googlerank-cd5.pages.dev/sitemap.xml)
+- [Static RSS snapshot](https://googlerank-cd5.pages.dev/rss.xml)
+- [Robots rules](https://googlerank-cd5.pages.dev/robots.txt)
 
 ## Update cadence
-Har page load par live RSS check; API responses 10 min cache. Static snapshot tab ka hai jab site deploy hui thi.
+
+Har page load par live RSS check hota hai; API responses 10 min cache hote hain. Static snapshot tab ka hai jab site deploy hui thi.
 
 ## Language
+
 Hindi + English mix. Keyword pages ka format: H1 + 2-line update + FAQs + related links.
