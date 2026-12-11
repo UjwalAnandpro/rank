@@ -7,7 +7,7 @@ export async function onRequestGet(context) {
   const origin = reqUrl.origin;
   const geo = (reqUrl.searchParams.get("geo") || "IN").toUpperCase().slice(0, 2);
 
-  const pages = ["index.html", "sports.html", "entertainment.html", "tech.html", "news.html", "faq.html"];
+  const pages = ["index.html", "sports.html", "entertainment.html", "tech.html", "news.html", "faq.html", "indexing-guide.html"];
   let urls = pages.map((p) => `  <url><loc>${origin}/${p}</loc><changefreq>hourly</changefreq><priority>0.8</priority></url>`);
 
   try {

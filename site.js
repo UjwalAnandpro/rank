@@ -23,6 +23,9 @@ function categorize(k) {
 }
 
 async function init() {
+  window._homeTitle = document.title;
+  const _md = document.querySelector('meta[name="description"]');
+  window._homeDesc = _md ? _md.content : "";
   try { DATA = await (await fetch("./trends.json")).json(); }
   catch (e) { DATA = [{ k: "mohun bagan vs bengaluru" }]; }
   DATA = DATA.map((o) => ({ k: o.k, s: o.s || slugify(o.k), c: categorize(o.k), traffic: o.traffic || "" }));
@@ -157,6 +160,15 @@ function openSlug(slug) {
   document.title = item.k + " Live Update 2026";
   try { history.pushState({ slug }, "", "?post=" + encodeURIComponent(slug)); } catch (e) {}
   window.scrollTo(0, 0);
+  // Har ?post= page ka apna canonical + unique meta description (duplicate-nahi)
+  const postUrl = location.origin + location.pathname + "?post=" + encodeURIComponent(slug);
+  let can = document.querySelector('link[rel="canonical"]');
+  if (!can) { can = document.createElement("link"); can.rel = "canonical"; document.head.appendChild(can); }
+  can.href = postUrl;
+  const postDesc = item.k + " ka latest live update: score, news aur FAQs Hindi me. Trending search ki taaza jankari.";
+  let md = document.querySelector('meta[name="description"]');
+  if (!md) { md = document.createElement("meta"); md.name = "description"; document.head.appendChild(md); }
+  md.content = postDesc;
   const w = item.k.split(" ")[0].toLowerCase();
   const rel = DATA.filter((o) => o.s !== item.s && (o.c === item.c || o.k.toLowerCase().startsWith(w))).slice(0, 10);
   document.getElementById("rel").innerHTML = rel.map((o) =>
@@ -168,7 +180,16 @@ function openSlug(slug) {
   if (old) old.remove();
   const s = document.createElement("script");
   s.id = "jld"; s.type = "application/ld+json";
-  s.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "NewsArticle", headline: item.k, articleSection: catName(item.c) });
+  s.textContent = JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "NewsArticle", headline: item.k + " Live Update", articleSection: catName(item.c), inLanguage: "hi" },
+      { "@type": "FAQPage", mainEntity: [
+        { "@type": "Question", name: item.k + " kyun trend kar raha hai?", acceptedAnswer: { "@type": "Answer", text: "Search badhne ki wajah se trend kar raha hai. Taaza jankari isi page par milti hai." } },
+        { "@type": "Question", name: item.k + " ki latest jankari kahan milegi?", acceptedAnswer: { "@type": "Answer", text: "Isi page par. Bookmark karke refresh karte raho." } }
+      ]}
+    ]
+  });
   document.head.appendChild(s);
 }
 
@@ -177,6 +198,13 @@ function goHome() {
   document.getElementById("home").style.display = "";
   try { history.pushState({}, "", location.pathname); } catch (e) {}
   window.scrollTo(0, 0);
+  // Wapas home par: canonical + title + description reset
+  const homeUrl = location.origin + location.pathname;
+  let can = document.querySelector('link[rel="canonical"]');
+  if (can) can.href = homeUrl;
+  if (window._homeTitle) document.title = window._homeTitle;
+  const md = document.querySelector('meta[name="description"]');
+  if (md && window._homeDesc) md.content = window._homeDesc;
 }
 
 window.showMore = showMore;

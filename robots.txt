@@ -2,5 +2,3 @@ User-agent: *
 Allow: /
 
 Sitemap: https://googlerank-cd5.pages.dev/sitemap.xml
-
-Agentmap: https://googlerank-cd5.pages.dev/.well-known/ard.json
